@@ -1,0 +1,20 @@
+# Student scores — real people's data, never commit
+scores.db
+*.db
+*.sqlite3
+
+# Local backup of the pre-redesign version
+backup_original/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

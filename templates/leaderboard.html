@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>লিডারবোর্ড — {{ title }}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230c111d'/><path d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-screen="leaderboard">
+
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="/">
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-name">{{ title }}</span>
+    </a>
+    <a class="btn primary sm" href="/">কুইজ দাও</a>
+  </div>
+</header>
+
+{% set colors = ['#2f6bff','#7a5af8','#ee46bc','#f04438','#f79009','#16b364','#06aed4','#475467'] %}
+{% macro avatar(name) -%}
+  <span class="avatar" style="background:{{ colors[((name|length) + (name[0]|ord)) % (colors|length)] }}">{{ name[0]|upper }}</span>
+{%- endmacro %}
+
+<main class="lb-page">
+  <h1>লিডারবোর্ড</h1>
+  <p class="muted" style="margin-top:6px">সর্বোচ্চ স্কোর আগে · স্কোর সমান হলে যে কম সময়ে শেষ করেছে সে আগে</p>
+
+  {% if scores %}
+  <div class="podium">
+    {% for s in scores[:3] %}
+    <div class="card pod p{{ loop.index }}">
+      <div class="medal">{{ ['🥇','🥈','🥉'][loop.index0] }}</div>
+      {{ avatar(s.name) }}
+      <div style="min-width:0">
+        <div class="nm">{{ s.name }}</div>
+        <div class="meta">গ্রেড {{ s.grade }} · {{ s.seconds|mmss }}</div>
+      </div>
+      <div class="sc">{{ s.score }}<small>/{{ s.total }}</small></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if scores|length > 3 %}
+  <div class="card lb">
+    <div class="lb-row head">
+      <span style="text-align:center">#</span><span></span><span>নাম</span>
+      <span class="c-desk">গ্রেড</span><span class="c-desk">সময়</span><span class="c-desk c-date">তারিখ</span>
+      <span style="text-align:right">স্কোর</span>
+    </div>
+    {% for s in scores[3:] %}
+    <div class="lb-row">
+      <span class="lb-rank">{{ loop.index + 3 }}</span>
+      {{ avatar(s.name) }}
+      <div style="min-width:0">
+        <div class="lb-name">{{ s.name }}</div>
+        <div class="lb-sub">গ্রেড {{ s.grade }} · {{ s.seconds|mmss }}</div>
+      </div>
+      <span class="lb-c c-desk">{{ s.grade }}</span>
+      <span class="lb-c c-desk">{{ s.seconds|mmss }}</span>
+      <span class="lb-c c-desk c-date">{{ s.created_at[:10] }}</span>
+      <span class="lb-score">{{ s.score }}<small>/{{ s.total }}</small></span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="card" style="padding:56px 24px;text-align:center;margin-top:32px">
+    <p style="font-size:40px">🏆</p>
+    <p style="font-weight:600;margin-top:8px">এখনো কেউ কুইজ দেয়নি</p>
+    <p class="muted">প্রথম হওয়ার সুযোগ তোমার!</p>
+    <a class="btn primary" href="/" style="margin-top:20px">কুইজ শুরু করো</a>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>
