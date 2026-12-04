@@ -1,4 +1,6 @@
-# MCQ Quiz
+<p align="center"><img src="static/logo.svg" alt="" width="96"></p>
+
+<h1 align="center">MCQ Quiz</h1>
 
 A clean, fast, self-hosted multiple-choice quiz app for classrooms — built with Flask and plain JavaScript, with a Bangla-first interface.
 

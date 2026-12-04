@@ -43,8 +43,7 @@ svg { display: block; }
 }
 .appbar-in { max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-decoration: none; }
-.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
-.logo svg { width: 18px; height: 18px; }
+.logo { width: 34px; height: 34px; display: block; flex-shrink: 0; }
 .brand-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-quiz { display: flex; align-items: center; gap: 8px; }
 body[data-screen="quiz"] .bar-intro,
