@@ -1,6 +1,6 @@
 <p align="center"><img src="static/logo.svg" alt="" width="96"></p>
 
-<h1 align="center">MCQ Quiz</h1>
+<h1 align="center">OpenMCQ</h1>
 
 A clean, fast, self-hosted multiple-choice quiz app for classrooms — built with Flask and plain JavaScript, with a Bangla-first interface.
 
@@ -36,8 +36,8 @@ A clean, fast, self-hosted multiple-choice quiz app for classrooms — built wit
 Requires **Python 3.9+**.
 
 ```bash
-git clone <your-repo-url> mcq-quiz
-cd mcq-quiz
+git clone <your-repo-url> openmcq
+cd openmcq
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

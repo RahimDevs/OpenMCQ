@@ -44,7 +44,12 @@ svg { display: block; }
 .appbar-in { max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-decoration: none; }
 .logo { width: 34px; height: 34px; display: block; flex-shrink: 0; }
-.brand-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-name { font-family: "Inter", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -.03em; white-space: nowrap; color: var(--ink); }
+.brand-name b { color: var(--brand); font-weight: 700; }
+/* quiz topic next to the brand — only while taking the quiz, tablet & desktop */
+.brand-topic { display: none; min-width: 0; padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--line-2);
+  font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 640px) { body[data-screen="quiz"] .brand-topic { display: block; } }
 .bar-quiz { display: flex; align-items: center; gap: 8px; }
 body[data-screen="quiz"] .bar-intro,
 body:not([data-screen="quiz"]) .bar-quiz { display: none; }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>লিডারবোর্ড — {{ title }}</title>
+<title>লিডারবোর্ড — {{ title }} · OpenMCQ</title>
 <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <div class="appbar-in">
     <a class="brand" href="/">
       <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34">
-      <span class="brand-name">{{ title }}</span>
+      <span class="brand-name">Open<b>MCQ</b></span>
     </a>
     <a class="btn primary sm" href="/">কুইজ দাও</a>
   </div>
@@ -30,7 +30,7 @@
 
 <main class="lb-page">
   <h1>লিডারবোর্ড</h1>
-  <p class="muted" style="margin-top:6px">সর্বোচ্চ স্কোর আগে · স্কোর সমান হলে যে কম সময়ে শেষ করেছে সে আগে</p>
+  <p class="muted" style="margin-top:6px"><b style="color:var(--ink)">{{ title }}</b> · সর্বোচ্চ স্কোর আগে · স্কোর সমান হলে যে কম সময়ে শেষ করেছে সে আগে</p>
 
   {% if scores %}
   <div class="podium">
